@@ -248,7 +248,7 @@
     "dates_raw": "November 23, 2026 to January 3, 2027",
     "url": "https://www.berlin.de/en/christmas-markets/5096971-3230598-christmas-market-at-berlin-town-hall.en.html",
     "opening_times": "Monday to Friday from 12 noon to 10 pm, Saturday and Sunday from 11 am to 10 pm, closed on Christmas Eve and New Year’s Eve, 3 January 2027 until 8 pm",
-    "admission": null,
+    "admission": "Free",
     "description": "A market alley, an ice skating rink around the Neptune Fountain, street artists, puppeteers, storytellers and more: the Christmas market at Rotes Rathaus has a lot to offer."
   },
   "christmas-market-at-charlottenburg-palace": {
@@ -293,7 +293,7 @@
     "dates_raw": "December 4–6, 2026",
     "url": "https://www.berlin.de/en/christmas-markets/3240343-3230598-christmas-market-altrixdorf-in-neukoelln.en.html",
     "opening_times": "Friday from 5 to 9 pm, Saturday from 2 to 9 pm, Sunday from 2 to 8 pm",
-    "admission": null,
+    "admission": "Free",
     "description": "Cobblestones, warm light from oil lamps and a historical backdrop: The Alt-Rixdorf Christmas market on Richardplatz attracts visitors with its unique ambience and charitable commitment."
   },
   "christmas-market-in-spandau": {
@@ -308,9 +308,9 @@
   "christmas-market-on-breitscheidplatz": {
     "name": "Christmas Market on Breitscheidplatz",
     "address": "Berlin, Deutschland",
-    "dates_raw": "November 13, 2026 - January 03, 2027",
+    "dates_raw": "November 13, 2026 - January 1, 2027",
     "url": "https://www.berlin.de/en/christmas-markets/3240274-3230598-christmas-market-at-kaiser-wilhelm-memor.en.html",
-    "opening_times": null,
+    "opening_times": "Sunday to Thursday from 12 noon to 9 p.m., Friday and Saturday from 11 a.m. to 10 p.m., Christmas Eve from 11 a.m. to 2 p.m., 25 and 26 December from 1 p.m. to 10 p.m., New Year’s Eve from 11 a.m. to 8 p.m., New Year’s Day from 1 p.m. to 6 p.m.",
     "admission": "Free",
     "description": "This Christmas market in Berlin's western center is worth a visit while shopping on famous Kurfürstendamm."
   },
@@ -335,10 +335,10 @@
   "holy-shit-shopping": {
     "name": "Holy Shit Shopping",
     "address": "Eichenstraße 4A, 12435, Berlin",
-    "dates_raw": "November 28 and 29, 2026",
+    "dates_raw": "Not found",
     "url": "https://www.berlin.de/en/christmas-markets/2208886-3230598-holy-shit-shopping.en.html",
-    "opening_times": "Saturday and Sunday from 11 a.m. to 6 p.m.",
-    "admission": "€8, free for children 14 and under",
+    "opening_times": null,
+    "admission": null,
     "description": "During Advent, the Haus der Visionäre in Friedrichshain is transformed into a design market offering creative gift ideas."
   },
   "lgbtiqa-winterdays-and-christmas-avenue": {
@@ -479,10 +479,10 @@
   "norwegian-christmas-bazaar": {
     "name": "Norwegian Christmas Bazaar",
     "address": "Wartenburgstraße 7, 10963, Berlin",
-    "dates_raw": "Not found",
+    "dates_raw": "December 05, 2026",
     "url": "https://www.berlin.de/en/christmas-markets/7792272-3230598-norwegian-julebasar.en.html",
-    "opening_times": null,
-    "admission": null,
+    "opening_times": "From 12 noon",
+    "admission": "Free",
     "description": "The Norwegian Church in Berlin traditionally organizes a cozy Christmas bazaar in Kreuzberg in the Advent season."
   },
   "christmas-market-on-marzahner-promenade": {
@@ -838,12 +838,12 @@
   },
   "christmas-market-in-oberschoeneweide": {
     "name": "Christmas Market in Oberschöneweide",
-    "address": "Wilhelminenhofstraße 76, 12459, Berlin",
+    "address": "Hasselwerderstraße 22A, 12439, Berlin",
     "dates_raw": "December 5 and 6, 2026",
     "url": "https://www.berlin.de/en/christmas-markets/8544404-3230598-weihnachtsmarkt-in-oberschoeneweide.en.html",
-    "opening_times": null,
-    "admission": null,
-    "description": "The \"Oberschöne Weihnachtsmarkt\" takes place in a former industrial hall and attracts visitors with an entertainment program."
+    "opening_times": "Saturday from 12 noon to 8 p.m., Sunday from 12 noon to 6 p.m.",
+    "admission": "Free",
+    "description": "The \"Oberschöne Weihnachtsmarkt\" is taking place at Hasselwerder Park and promises a programme of entertainment."
   },
   "christmas-market-at-koepenick-palace": {
     "name": "Christmas Market at Köpenick Palace",

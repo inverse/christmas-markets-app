@@ -500,7 +500,7 @@
     "dates": {
       "type": "range",
       "start_date": "2026-11-13",
-      "end_date": "2027-01-03"
+      "end_date": "2027-01-01"
     },
     "image_url": "https://www.berlin.de/binaries/asset/image_assets/8580156/ratio_4_3/1735550604/800x600/",
     "coordinates": {
@@ -539,8 +539,9 @@
   {
     "id": "holy-shit-shopping",
     "dates": {
-      "type": "dates",
-      "dates": ["2026-11-28", "2026-11-29"]
+      "type": "range",
+      "start_date": "",
+      "end_date": ""
     },
     "image_url": "https://www.berlin.de/binaries/asset/image_assets/5589994/ratio_4_3/1658132660/800x600/",
     "coordinates": {
@@ -814,8 +815,8 @@
     "id": "norwegian-christmas-bazaar",
     "dates": {
       "type": "range",
-      "start_date": "",
-      "end_date": ""
+      "start_date": "2026-12-05",
+      "end_date": "2026-12-05"
     },
     "image_url": "https://www.berlin.de/binaries/asset/image_assets/7794549/ratio_4_3/1671006577/800x600/",
     "coordinates": {
@@ -1384,8 +1385,8 @@
     },
     "image_url": "https://www.berlin.de/binaries/asset/image_assets/8538257/ratio_4_3/1729594009/800x600/",
     "coordinates": {
-      "lng": 13.5256,
-      "lat": 52.4587
+      "lng": 13.5167540436,
+      "lat": 52.45757253412
     },
     "coordinates_approximate": false
   },

@@ -248,7 +248,7 @@
     "dates_raw": "23. November 2026 bis 3. Januar 2027",
     "url": "https://www.berlin.de/weihnachtsmarkt/5096971-3496862-christmas-market-at-berlin-town-hall.html",
     "opening_times": "Montag bis Freitag von 12 bis 22 Uhr, Samstag und Sonntag von 11 bis 22 Uhr, Heiligabend und Silvester geschlossen, 3. Januar 2027 bis 20 Uhr",
-    "admission": null,
+    "admission": "Kostenlos",
     "description": "Eine Marktgasse mit Altberliner Kulisse, eine Schlittschuh-Eisbahn rund um den Neptunbrunnen, Straßenkünstler, Puppenspieler, Märchenerzähler und mehr: Der Weihnachtsmarkt am Roten Rathaus hat einiges zu bieten."
   },
   "christmas-market-at-charlottenburg-palace": {
@@ -293,7 +293,7 @@
     "dates_raw": "4. bis 6. Dezember 2026",
     "url": "https://www.berlin.de/weihnachtsmarkt/3240343-3496862-christmas-market-altrixdorf-in-neukoelln.html",
     "opening_times": "Freitag von 17 bis 21 Uhr, Samstag von 14 bis 21 Uhr, Sonntag von 14 bis 20 Uhr",
-    "admission": null,
+    "admission": "Kostenlos",
     "description": "Kopfsteinpflaster, warmes Licht aus Öllampen und historische Kulisse: Der Alt-Rixdorfer Weihnachtsmarkt am Richardplatz lockt mit einem einzigartigen Ambiente und karitativem Engagement."
   },
   "christmas-market-in-spandau": {
@@ -308,9 +308,9 @@
   "christmas-market-on-breitscheidplatz": {
     "name": "Weihnachtsmarkt an der Gedächtniskirche",
     "address": "Kurfürstendamm 237, 10789, Berlin",
-    "dates_raw": "13. November 2026 bis 3. Januar 2027",
+    "dates_raw": "13. November 2026 bis 1. Januar 2027",
     "url": "https://www.berlin.de/weihnachtsmarkt/3240274-3496862-christmas-market-at-kaiser-wilhelm-memor.html",
-    "opening_times": null,
+    "opening_times": "Sonntag bis Donnerstag von 12 bis 21 Uhr, Freitag und Samstag von 11 bis 22 Uhr, Heiligabend von 11 bis 14 Uhr, 25. und 26. Dezember von 13 bis 22 Uhr, Silvester von 11 bis 20 Uhr, Neujahr von 13 bis 18 Uhr",
     "admission": "Kostenlos",
     "description": "Der Weihnachtsmarkt am Breitscheidplatz verbreitet mitten in der pulsierenden City-West gemütliche Weihnachtsstimmung."
   },
@@ -335,10 +335,10 @@
   "holy-shit-shopping": {
     "name": "Holy Shit Shopping",
     "address": "Eichenstraße 4A, 12435, Berlin",
-    "dates_raw": "28. und 29. November 2026",
+    "dates_raw": "Not found",
     "url": "https://www.berlin.de/weihnachtsmarkt/2208886-3496862-holy-shit-shopping.html",
-    "opening_times": "Samstag und Sonntag jeweils von 11 bis 18 Uhr",
-    "admission": "8 Euro, frei für Kinder bis 14 Jahre",
+    "opening_times": null,
+    "admission": null,
     "description": "Im Advent verwandelt sich das Haus der Visionäre in Friedrichshain in einen Designmarkt für kreative Geschenkideen."
   },
   "lgbtiqa-winterdays-and-christmas-avenue": {
@@ -482,7 +482,7 @@
     "dates_raw": "5. Dezember 2026",
     "url": "https://www.berlin.de/weihnachtsmarkt/7792272-3496862-norwegian-julebasar.html",
     "opening_times": "Ab 12 Uhr",
-    "admission": null,
+    "admission": "Kostenlos",
     "description": "Die Norwegische Kirche in Berlin lädt traditionell im Advent zum gemütlichen Adventsbasar nach Kreuzberg."
   },
   "christmas-market-on-marzahner-promenade": {
@@ -838,12 +838,12 @@
   },
   "christmas-market-in-oberschoeneweide": {
     "name": "Weihnachtsmarkt in Oberschöneweide",
-    "address": "Wilhelminenhofstraße 76, 12459, Berlin",
+    "address": "Hasselwerderstraße 22A, 12439, Berlin",
     "dates_raw": "5. und 6. Dezember 2026",
     "url": "https://www.berlin.de/weihnachtsmarkt/8544404-3496862-christmas-market-in-oberschoeneweide.html",
-    "opening_times": null,
-    "admission": null,
-    "description": "Der «Oberschöne Weihnachtsmarkt» findet in einer ehemaligen Industriehalle statt und lockt mit einem Unterhaltungsprogramm."
+    "opening_times": "Samstag von 12 bis 20 Uhr, Sonntag von 12 bis 18 Uhr",
+    "admission": "Kostenlos",
+    "description": "Der \"Oberschöne Weihnachtsmarkt\" findet in diesem Jahr am Hasselwerder Park statt und lockt mit einem Unterhaltungsprogramm."
   },
   "christmas-market-at-koepenick-palace": {
     "name": "Weihnachtsmarkt auf dem Schlossplatz Köpenick",
