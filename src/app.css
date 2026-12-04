@@ -133,6 +133,16 @@
     border-color: rgba(255, 255, 255, 0.35) !important;
   }
 
+  /* Touch: tree markers render as small as 28px, below the comfortable tap
+     size, so an invisible ring widens the hit area without moving the icon. */
+  @media (pointer: coarse) {
+    .leaflet-marker-icon:not(.marker-cluster)::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+    }
+  }
+
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: rgba(20, 83, 45, 0.35) transparent;

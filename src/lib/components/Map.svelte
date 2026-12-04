@@ -290,11 +290,15 @@
           const marker = markers.get(name);
           if (marker && map && !marker.isPopupOpen()) {
             markerClusterGroup.zoomToShowLayer(marker, () => {
+              // zoomToShowLayer stops at whatever zoom unclusters this marker;
+              // zooming back out to a fixed level would re-cluster it and
+              // destroy the popup, so 15 is only a floor for sparse areas.
+              const zoom = Math.max(map.getZoom(), 15);
+              // No manual centre offset: autopan on open already shifts the
+              // map so the popup fits, and a fixed degree offset overshoots
+              // the marker off-screen at the deep zooms clusters need.
+              map.setView(marker.getLatLng(), zoom);
               marker.openPopup();
-              map.setView(
-                [marker.getLatLng().lat + 0.006, marker.getLatLng().lng],
-                15,
-              );
             });
           }
         } else if (name === null) {
