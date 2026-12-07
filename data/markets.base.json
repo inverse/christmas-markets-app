@@ -23,7 +23,10 @@
       "lng": 13.4379,
       "lat": 52.4469
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© visitBerlin/Wolfgang Scholvien\n      © www.enrico-verworner.de\n      © dpa",
+    "district": "Neukölln",
+    "tags": ["kids", "medieval", "lights", "food"]
   },
   {
     "id": "christmas-flea-market-on-kranoldplatz",
@@ -37,7 +40,11 @@
       "lng": 13.4378,
       "lat": 52.4664
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © www.enrico-verworner.de",
+    "district": "Berlin",
+    "tags": ["flea"],
+    "free_entry": true
   },
   {
     "id": "nowkoelln-xmas-flowmarkt",
@@ -51,7 +58,10 @@
       "lng": 13.4313,
       "lat": 52.4925
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["crafts"]
   },
   {
     "id": "rudow-christmas-mile",
@@ -64,7 +74,11 @@
       "lng": 13.4935,
       "lat": 52.4206
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © www.enrico-verworner.de",
+    "district": "Berlin",
+    "tags": ["kids", "crafts", "lights"],
+    "free_entry": true
   },
   {
     "id": "advent-market-in-alt-buckow",
@@ -78,7 +92,11 @@
       "lng": 13.4335,
       "lat": 52.4231
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["medieval", "food"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-on-the-dicke-linda",
@@ -92,7 +110,10 @@
       "lng": 13.4378,
       "lat": 52.4664
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© diemarktplaner Nikolaus Fink\n      © dpa\n      © www.enrico-verworner.de\n      © picture alliance / dpa",
+    "district": "Berlin",
+    "tags": ["kids"]
   },
   {
     "id": "christmas-bazaar-in-britz",
@@ -105,7 +126,9 @@
       "lng": 13.4262,
       "lat": 52.4367
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © www.enrico-verworner.de\n      © dpa",
+    "district": "Berlin"
   },
   {
     "id": "christmas-market-on-alexanderplatz",
@@ -119,7 +142,11 @@
       "lng": 13.413,
       "lat": 52.5218
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts", "lights", "food"],
+    "free_entry": true
   },
   {
     "id": "wintermuenze",
@@ -133,7 +160,10 @@
       "lng": 13.3951309,
       "lat": 52.5173885
     },
-    "coordinates_approximate": true
+    "coordinates_approximate": true,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids"]
   },
   {
     "id": "bloody-x-mas-market",
@@ -147,7 +177,9 @@
       "lng": 13.3779,
       "lat": 52.5234
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © picture alliance / dpa\n      © dpa",
+    "district": "Mitte"
   },
   {
     "id": "christmas-bazaar-in-the-atrium-of-the-federal-foreign-office",
@@ -160,7 +192,10 @@
       "lng": 13.3985,
       "lat": 52.5154
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Mitte",
+    "free_entry": true
   },
   {
     "id": "christmas-magic-in-buch",
@@ -174,7 +209,10 @@
       "lng": 13.4997,
       "lat": 52.6358
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Phoenix - Förderkreis für Kultur im Kiez e.V.© Phoenix- Förderkreis für Kultur im Kiez e.V.\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "medieval", "crafts"]
   },
   {
     "id": "sustainable-christmas-market-at-schoenhausen-palace",
@@ -188,7 +226,11 @@
       "lng": 13.4055,
       "lat": 52.5783
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Reinickendorf",
+    "tags": ["kids"],
+    "free_entry": true
   },
   {
     "id": "st-nicholas-market-at-the-children-s-farm-pinke-panke",
@@ -202,7 +244,10 @@
       "lng": 13.3882,
       "lat": 52.569
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Reinickendorf",
+    "tags": ["kids", "crafts"]
   },
   {
     "id": "advent-bazaar-of-the-kaspar-hauser-foundation",
@@ -216,7 +261,11 @@
       "lng": 13.4176,
       "lat": 52.5819
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © www.enrico-verworner.de",
+    "district": "Reinickendorf",
+    "tags": ["crafts", "food"],
+    "free_entry": true
   },
   {
     "id": "spandauer-winterland",
@@ -230,7 +279,11 @@
       "lng": 13.1994,
       "lat": 52.5336
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Ronny Pabst\n      © dpa\n      © dpa\n      © BerlinOnline",
+    "district": "Berlin",
+    "tags": ["kids"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-at-spandau-city-hall",
@@ -244,7 +297,10 @@
       "lng": 13.2,
       "lat": 52.5347
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © BerlinOnline\n      © dpa",
+    "district": "Spandau",
+    "tags": ["kids"]
   },
   {
     "id": "christmas-market-at-the-evangelical-st-john-s-foundation",
@@ -258,7 +314,11 @@
       "lng": 13.1924,
       "lat": 52.5677
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids"],
+    "free_entry": true
   },
   {
     "id": "social-christmas-market-in-spandau",
@@ -272,7 +332,10 @@
       "lng": 13.1576,
       "lat": 52.523
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["crafts"]
   },
   {
     "id": "arts-and-crafts-christmas-market-in-gatow",
@@ -286,7 +349,11 @@
       "lng": 13.1815,
       "lat": 52.4865
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts", "lights"],
+    "free_entry": true
   },
   {
     "id": "advent-market-at-domaene-dahlem",
@@ -308,7 +375,11 @@
       "lng": 13.2886,
       "lat": 52.4583
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© K. Wendlandt© K. Wendlandt\n      © dpa\n      © dpa",
+    "district": "Steglitz-Zehlendorf",
+    "tags": ["kids", "crafts", "lights"],
+    "free_entry": true
   },
   {
     "id": "advent-market-in-leonhardtstrasse",
@@ -322,7 +393,11 @@
       "lng": 13.2972,
       "lat": 52.5052
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Family & Friends e. V.© Family & Friends e. V.© Family & Friends e. V.\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts", "food"],
+    "free_entry": true
   },
   {
     "id": "advent-market-on-karl-august-platz",
@@ -336,7 +411,11 @@
       "lng": 13.3104,
       "lat": 52.5084
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Family & Friends e. V.© Family & Friends e. V.© Family & Friends e. V.© Family & Friends e. V.\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts"],
+    "free_entry": true
   },
   {
     "id": "advent-market-on-kollwitzplatz",
@@ -349,7 +428,11 @@
       "lng": 13.4177,
       "lat": 52.5365
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Prenzlauer Berg",
+    "tags": ["kids", "food"],
+    "free_entry": true
   },
   {
     "id": "berlin-dog-christmas-market",
@@ -362,7 +445,9 @@
       "lng": 13.2562,
       "lat": 52.4664
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa\n      © www.enrico-verworner.de",
+    "district": "Berlin"
   },
   {
     "id": "lichtenberger-winterzeit",
@@ -376,7 +461,12 @@
       "lng": 13.5035,
       "lat": 52.5343
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "closed_dates": ["2026-11-22"],
+    "image_credit": "© Foto: David Marschalsky\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "lights"],
+    "free_entry": true
   },
   {
     "id": "christmas-in-westend",
@@ -389,7 +479,11 @@
       "lng": 13.2594,
       "lat": 52.5127
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Family & Friends e. V.\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-at-berlin-city-hall",
@@ -403,7 +497,12 @@
       "lng": 13.4075,
       "lat": 52.5192
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "closed_dates": ["2027-01-03"],
+    "image_credit": "© dpa© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "ice"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-at-charlottenburg-palace",
@@ -417,7 +516,11 @@
       "lng": 13.2935,
       "lat": 52.5199
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts", "lights", "food"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-at-spaeth-sche-baumschulen",
@@ -437,7 +540,11 @@
       "lng": 13.4732,
       "lat": 52.4543
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Daniela Incoronato© Daniela Incoronato© Daniela Incoronato© Daniela Incoronato© Daniela Incoronato\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts", "lights", "food"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-at-the-berlin-animal-shelter",
@@ -451,7 +558,11 @@
       "lng": 13.5462,
       "lat": 52.5741
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © www.enrico-verworner.de",
+    "district": "Marzahn-Hellersdorf",
+    "tags": ["kids", "crafts", "food"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-at-the-humboldt-forum",
@@ -465,7 +576,11 @@
       "lng": 13.4023,
       "lat": 52.5161
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Wollenschläger GmbH© Wollenschläger GmbH© Wollenschläger GmbH© Wollenschläger GmbH\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["crafts", "lights"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-in-alt-rixdorf",
@@ -479,7 +594,11 @@
       "lng": 13.4463,
       "lat": 52.4742
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa© visitBerlin/Wolfgang Scholvien\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["crafts", "lights"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-in-spandau",
@@ -493,7 +612,11 @@
       "lng": 13.2048,
       "lat": 52.5372
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa© dpa\n      © dpa\n      © dpa\n      © visitBerlin, Foto: Dagmar Schwelle",
+    "district": "Berlin",
+    "tags": ["crafts"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-on-breitscheidplatz",
@@ -507,7 +630,10 @@
       "lng": 13.3346,
       "lat": 52.5042
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "free_entry": true
   },
   {
     "id": "christmas-market-on-gendarmenmarkt",
@@ -521,7 +647,10 @@
       "lng": 13.3921,
       "lat": 52.5137
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Mitte",
+    "tags": ["kids", "crafts", "food"]
   },
   {
     "id": "finnish-advent-bazaar",
@@ -534,7 +663,11 @@
       "lng": 13.3971,
       "lat": 52.4894
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© BerlinOnline\n      © dpa\n      © dpa",
+    "district": "Neukölln",
+    "tags": ["kids", "food"],
+    "free_entry": true
   },
   {
     "id": "holy-shit-shopping",
@@ -548,7 +681,10 @@
       "lng": 13.454,
       "lat": 52.4961
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Axel Kranz© Axel Kranz© Axel Kranz© Axel Kranz\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["food"]
   },
   {
     "id": "lgbtiqa-winterdays-and-christmas-avenue",
@@ -607,7 +743,11 @@
       "lng": 13.3533,
       "lat": 52.4992
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Brigitte Dummer\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["food"],
+    "free_entry": true
   },
   {
     "id": "lucia-christmas-market-at-kulturbrauerei",
@@ -621,7 +761,11 @@
       "lng": 13.4126,
       "lat": 52.5382
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Thomas Ernst© Thomas Ernst\n      © dpa\n      © dpa",
+    "district": "Prenzlauer Berg",
+    "tags": ["kids", "crafts", "lights"],
+    "free_entry": true
   },
   {
     "id": "medieval-christmas-market-at-the-raw-compound",
@@ -635,7 +779,11 @@
       "lng": 13.4518,
       "lat": 52.5081
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa© dpa© Carnica Spectaculi\n      © dpa\n      © dpa",
+    "district": "Friedrichshain",
+    "tags": ["kids", "medieval", "crafts", "food"],
+    "free_entry": true
   },
   {
     "id": "pankow-advent-market-at-heynhoefe",
@@ -648,7 +796,10 @@
       "lng": 13.4026,
       "lat": 52.563
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Pankower Adventsmarkt\n      © dpa\n      © dpa",
+    "district": "Pankow",
+    "free_entry": true
   },
   {
     "id": "sustainable-christmas-market-on-sophienstrasse",
@@ -670,7 +821,11 @@
       "lng": 13.4023,
       "lat": 52.5253
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "food"],
+    "free_entry": true
   },
   {
     "id": "swedish-christmas-bazaar",
@@ -684,7 +839,11 @@
       "lng": 13.3291,
       "lat": 52.4876
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts", "lights"],
+    "free_entry": true
   },
   {
     "id": "wein-nachtsmarkt-at-ludwig-beck-platz",
@@ -697,7 +856,11 @@
       "lng": 13.3122,
       "lat": 52.4428
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © www.enrico-verworner.de",
+    "district": "Berlin",
+    "tags": ["kids", "crafts", "food"],
+    "free_entry": true
   },
   {
     "id": "cjd-advent-market",
@@ -711,7 +874,10 @@
       "lng": 13.3845,
       "lat": 52.5193
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Mitte",
+    "tags": ["kids"]
   },
   {
     "id": "winter-market-at-the-wendenschloss-lido",
@@ -725,7 +891,10 @@
       "lng": 13.5995,
       "lat": 52.4154
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Kira Hofmann\n      © dpa\n      © dpa\n      © www.enrico-verworner.de",
+    "district": "Berlin",
+    "tags": ["ice"]
   },
   {
     "id": "danish-christmas-market",
@@ -739,7 +908,11 @@
       "lng": 13.3127,
       "lat": 52.488
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["flea", "food"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-at-villa-donnersmarck",
@@ -753,7 +926,11 @@
       "lng": 13.2584,
       "lat": 52.4272
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-in-grunewald",
@@ -767,7 +944,10 @@
       "lng": 13.2748,
       "lat": 52.4854
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "lights"]
   },
   {
     "id": "caribbean-christmas-market-at-yaam",
@@ -781,7 +961,10 @@
       "lng": 13.43,
       "lat": 52.5097
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © Enrico Verworner",
+    "district": "Berlin",
+    "tags": ["crafts", "ice", "food"]
   },
   {
     "id": "christmas-market-at-the-karlshorst-racing-track",
@@ -795,7 +978,10 @@
       "lng": 13.5229,
       "lat": 52.4752
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts", "food"]
   },
   {
     "id": "christmas-market-on-alice-salomon-platz",
@@ -809,7 +995,11 @@
       "lng": 13.6042,
       "lat": 52.537
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "food"],
+    "free_entry": true
   },
   {
     "id": "norwegian-christmas-bazaar",
@@ -823,7 +1013,11 @@
       "lng": 13.3808,
       "lat": 52.4957
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © BerlinOnline\n      © dpa\n      © RN/BerlinOnline",
+    "district": "Neukölln",
+    "tags": ["flea"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-on-marzahner-promenade",
@@ -837,7 +1031,11 @@
       "lng": 13.5555,
       "lat": 52.5472
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© BerlinOnline\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "crafts"],
+    "free_entry": true
   },
   {
     "id": "british-christmas-market",
@@ -851,7 +1049,10 @@
       "lng": 13.2589,
       "lat": 52.5121
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["food"]
   },
   {
     "id": "african-winter-market",
@@ -865,7 +1066,10 @@
       "lng": 13.3951309,
       "lat": 52.5173885
     },
-    "coordinates_approximate": true
+    "coordinates_approximate": true,
+    "image_credit": "© dpa\n      © dpa\n      © RN/BerlinOnline",
+    "district": "Berlin",
+    "tags": ["kids", "food"]
   },
   {
     "id": "italian-christmas-market",
@@ -879,7 +1083,10 @@
       "lng": 13.3951309,
       "lat": 52.5173885
     },
-    "coordinates_approximate": true
+    "coordinates_approximate": true,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © KS/BerlinOnline",
+    "district": "Berlin",
+    "tags": ["food"]
   },
   {
     "id": "japan-market-christmas-edition",
@@ -893,7 +1100,11 @@
       "lng": 13.4514,
       "lat": 52.4969
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Tiger Shigetaké© Tiger Shigetaké© Tiger Shigetaké© Tiger Shigetaké\n      © dpa\n      © dpa",
+    "district": "Berlin",
+    "tags": ["kids", "food"],
+    "free_entry": true
   },
   {
     "id": "japanese-christmas-market-of-manufactories",
@@ -907,7 +1118,10 @@
       "lng": 13.3645,
       "lat": 52.5014
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Nihon Mono\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Schöneberg",
+    "tags": ["crafts"]
   },
   {
     "id": "japanese-christmas-market",
@@ -1540,7 +1754,10 @@
       "lng": 13.3553,
       "lat": 52.6209
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa\n      © dpa",
+    "tags": ["food"],
+    "free_entry": true
   },
   {
     "id": "arts-and-crafts-christmas-market-in-frohnau",
@@ -1567,7 +1784,9 @@
       "lng": 13.368,
       "lat": 52.6079
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa\n      © dpa",
+    "tags": ["food"]
   },
   {
     "id": "advent-bazaar-at-tegel-prison",
@@ -1595,7 +1814,10 @@
       "lng": 13.3429,
       "lat": 52.5017
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa\n      © picture alliance / dpa",
+    "district": "Schöneberg",
+    "tags": ["food"]
   },
   {
     "id": "friedenauer-engelmarkt",
@@ -1604,12 +1826,14 @@
       "start_date": "",
       "end_date": ""
     },
-    "image_url": "https://www.berlin.de/binaries/asset/image_assets/9837367/ratio_4_3/1768998281/800x600/",
+    "image_url": "https://www.berlin.de/binaries/asset/image_assets/9837367/ratio_4_3/1796644401/800x600/",
     "coordinates": {
       "lng": 13.335,
       "lat": 52.472
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © picture alliance / dpa\n      © dpa",
+    "tags": ["food"]
   },
   {
     "id": "christmas-market-in-alt-steglitz",
@@ -1637,7 +1861,9 @@
       "lng": 13.3951309,
       "lat": 52.5173885
     },
-    "coordinates_approximate": true
+    "coordinates_approximate": true,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa\n      © dpa",
+    "tags": ["food"]
   },
   {
     "id": "weihnachtsmarkt-to-go-im-kranoldkiez",
@@ -1651,7 +1877,10 @@
       "lng": 13.3284,
       "lat": 52.4278
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa\n      © dpa",
+    "tags": ["food"],
+    "free_entry": true
   },
   {
     "id": "weihnachtsmarkt-in-der-abenteueroase",
@@ -1665,7 +1894,11 @@
       "lng": 13.3471,
       "lat": 52.4589
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © picture alliance / dpa\n      © dpa",
+    "district": "Tempelhof-Schöneberg",
+    "tags": ["food"],
+    "free_entry": true
   },
   {
     "id": "social-christmas-market-at-stadtschloss-moabit",
@@ -1693,7 +1926,10 @@
       "lng": 13.5592,
       "lat": 52.4103
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa\n      © KS/BerlinOnline",
+    "tags": ["food"],
+    "free_entry": true
   },
   {
     "id": "christmas-in-blankenburg",
@@ -1749,7 +1985,10 @@
       "lng": 13.2637,
       "lat": 52.4766
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa© dpa\n      © Stiftung Preußische Schlösser und Gärten Berlin-Brandenburg\n      © dpa\n      © dpa\n      © dpa\n      © dpa",
+    "tags": ["food"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-at-st-michaels-heim",
@@ -1776,7 +2015,9 @@
       "lng": 13.3138,
       "lat": 52.4898
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa",
+    "tags": ["food"]
   },
   {
     "id": "arts-and-crafts-christmas-market-on-mexikoplatz",
@@ -1842,7 +2083,10 @@
       "lng": 13.2846,
       "lat": 52.5825
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © dpa\n      © dpa\n      © dpa",
+    "tags": ["food"],
+    "free_entry": true
   },
   {
     "id": "christmas-market-on-lohmuehlen-island",
@@ -1884,7 +2128,11 @@
       "lng": 13.3935,
       "lat": 52.525
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© Art City People\n      © dpa\n      © dpa\n      © dpa\n      © dpa",
+    "district": "Mitte",
+    "tags": ["food"],
+    "free_entry": true
   },
   {
     "id": "weihnachtsmarkt-in-der-freiheit-fuenfzehn",
@@ -1898,6 +2146,9 @@
       "lng": 13.57686,
       "lat": 52.44756
     },
-    "coordinates_approximate": false
+    "coordinates_approximate": false,
+    "image_credit": "© dpa\n      © dpa\n      © www.enrico-verworner.de\n      © dpa\n      © dpa",
+    "tags": ["food"],
+    "free_entry": true
   }
 ]

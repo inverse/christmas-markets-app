@@ -33,7 +33,29 @@ function statusFromDates(today: string, list: string[]): OpenResult {
 }
 // Status of a market on a YYYY-MM-DD day. Date lists are sorted by
 // parseDates, so the first entry is the season start.
-export function isMarketOpenOnDate(dates: Dates, day: string): OpenResult {
+export function isMarketOpenOnDate(
+  dates: Dates,
+  day: string,
+  closed_dates?: string[],
+  closed_weekdays?: number[],
+): OpenResult {
+  // First check if the day is explicitly closed
+  if (closed_dates?.includes(day)) {
+    return { isOpen: false, status: "closed" };
+  }
+
+  // Check if the weekday is closed (e.g., closed on Mondays)
+  if (closed_weekdays && closed_weekdays.length > 0) {
+    const dateParts = day.split("-");
+    if (dateParts.length === 3) {
+      const dayOfWeek = new Date(`${day}T00:00:00Z`).getUTCDay();
+      if (closed_weekdays.includes(dayOfWeek)) {
+        return { isOpen: false, status: "closed" };
+      }
+    }
+  }
+
+  // Then check the main date range/list
   if (dates.type === "range" && dates.start_date && dates.end_date) {
     return statusFromRange(day, dates.start_date, dates.end_date);
   }

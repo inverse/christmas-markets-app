@@ -377,3 +377,94 @@ describe("season planning", () => {
     expect(seasonRange(undated)).toBeNull();
   });
 });
+
+describe("closed dates and weekdays", () => {
+  const baseDateRange: Dates = {
+    raw: "...",
+    type: "range",
+    start_date: "2026-12-01",
+    end_date: "2026-12-24",
+  };
+
+  it("returns closed for a date in closed_dates", () => {
+    const result = isMarketOpenOnDate(baseDateRange, "2026-12-05", [
+      "2026-12-05",
+    ]);
+    expect(result.status).toBe("closed");
+    expect(result.isOpen).toBe(false);
+  });
+
+  it("returns open for a date not in closed_dates", () => {
+    const result = isMarketOpenOnDate(baseDateRange, "2026-12-06", [
+      "2026-12-05",
+    ]);
+    expect(result.status).toBe("open");
+    expect(result.isOpen).toBe(true);
+  });
+
+  it("returns closed for a closed weekday (Monday = 1)", () => {
+    // 2026-12-07 is a Monday
+    const result = isMarketOpenOnDate(
+      baseDateRange,
+      "2026-12-07",
+      undefined,
+      [1], // closed on Mondays
+    );
+    expect(result.status).toBe("closed");
+    expect(result.isOpen).toBe(false);
+  });
+
+  it("returns open for a weekday that is not closed", () => {
+    // 2026-12-07 is a Monday, but we're only closing on Sundays
+    const result = isMarketOpenOnDate(
+      baseDateRange,
+      "2026-12-07",
+      undefined,
+      [0], // closed on Sundays
+    );
+    expect(result.status).toBe("open");
+    expect(result.isOpen).toBe(true);
+  });
+
+  it("respects closed dates before checking weekdays", () => {
+    // 2026-12-05 is in the closed_dates list
+    const result = isMarketOpenOnDate(
+      baseDateRange,
+      "2026-12-05",
+      ["2026-12-05"],
+      [5], // closed on Fridays
+    );
+    expect(result.status).toBe("closed");
+  });
+
+  it("handles multiple closed weekdays", () => {
+    // 2026-12-06 is a Sunday, 2026-12-07 is a Monday
+    const closedDays = [0, 1]; // closed on Sundays and Mondays
+
+    const sundayResult = isMarketOpenOnDate(
+      baseDateRange,
+      "2026-12-06",
+      undefined,
+      closedDays,
+    );
+    expect(sundayResult.status).toBe("closed");
+
+    const mondayResult = isMarketOpenOnDate(
+      baseDateRange,
+      "2026-12-07",
+      undefined,
+      closedDays,
+    );
+    expect(mondayResult.status).toBe("closed");
+  });
+
+  it("returns unknown for invalid date format with closed_weekdays", () => {
+    const result = isMarketOpenOnDate(
+      { raw: "...", type: "range", start_date: "", end_date: "" },
+      "invalid-date",
+      undefined,
+      [1],
+    );
+    expect(result.status).toBe("unknown");
+  });
+});

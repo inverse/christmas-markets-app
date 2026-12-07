@@ -5,7 +5,17 @@ import * as prettier from "prettier";
 import { parseArgs } from "node:util";
 import { parseDates } from "../src/shared/dateParser.ts";
 import { slugify } from "../src/lib/slug.ts";
-import type { Market, MarketBase, MarketLocale } from "../src/shared/types.ts";
+import {
+  districtFromPostcode,
+  districtFromPageLink,
+  parseClosedDates,
+  parseClosedWeekdays,
+  scrapeTransitStops,
+  scrapeImageCredit,
+  deriveMarketTags,
+  isFreeEntry,
+} from "./lib/marketExtras.ts";
+import type { Dates } from "../src/shared/dateParser.ts";
 import { fetchWithRetry } from "./lib/fetchWithRetry.ts";
 
 const RAW_URLS_PATH = path.resolve("data/markets-raw.json");
@@ -50,6 +60,8 @@ interface MarketDetails {
   dates: Dates;
   opening_times: string;
   admission: string;
+  closed_dates?: string[];
+  closed_weekdays?: number[];
 }
 
 function parseMarketDetails($: cheerio.CheerioAPI): MarketDetails {
@@ -90,6 +102,19 @@ function parseMarketDetails($: cheerio.CheerioAPI): MarketDetails {
         }
       }
     }
+  }
+  // Parse closed dates and weekdays from the full text
+  const fullText = dl.text() || "";
+  const year = new Date().getFullYear().toString();
+
+  const closedDates = parseClosedDates(fullText, year);
+  if (closedDates.length > 0) {
+    details.closed_dates = closedDates;
+  }
+
+  const closedWeekdays = parseClosedWeekdays(fullText);
+  if (closedWeekdays.length > 0) {
+    details.closed_weekdays = closedWeekdays;
   }
 
   return details;
@@ -190,9 +215,16 @@ async function processMarket(index: number, total: number, url: string) {
 
     const details = parseMarketDetails($);
 
+    // Scrape extras
+    const transit = scrapeTransitStops($);
+    const image_credit = scrapeImageCredit($);
+    const district = districtFromPostcode(postal) || districtFromPageLink($);
+    const bodyText = $("body").text();
+    const tags = deriveMarketTags(description, bodyText);
+    const free_entry = isFreeEntry(nullable(details.admission));
+
     const deHref = $('link[hreflang="de"]').attr("href");
     const deUrl = deHref ? toAbsoluteUrl(deHref) : null;
-
     return {
       market: {
         id: slugify(name),
@@ -206,6 +238,15 @@ async function processMarket(index: number, total: number, url: string) {
         coordinates: { lng, lat },
         coordinates_approximate,
         url,
+        ...(details.closed_dates && { closed_dates: details.closed_dates }),
+        ...(details.closed_weekdays && {
+          closed_weekdays: details.closed_weekdays,
+        }),
+        ...(transit.length > 0 && { transit }),
+        ...(image_credit && { image_credit }),
+        ...(district && { district }),
+        ...(tags.length > 0 && { tags }),
+        ...(free_entry && { free_entry }),
       } satisfies Market,
       deUrl,
     };
@@ -465,6 +506,15 @@ async function main() {
         image_url: market.image_url,
         coordinates: market.coordinates,
         coordinates_approximate: market.coordinates_approximate,
+        ...(market.closed_dates && { closed_dates: market.closed_dates }),
+        ...(market.closed_weekdays && {
+          closed_weekdays: market.closed_weekdays,
+        }),
+        ...(market.transit && { transit: market.transit }),
+        ...(market.image_credit && { image_credit: market.image_credit }),
+        ...(market.district && { district: market.district }),
+        ...(market.tags && { tags: market.tags }),
+        ...(market.free_entry && { free_entry: market.free_entry }),
       });
       nextLocale[market.id] = {
         name: market.name,
