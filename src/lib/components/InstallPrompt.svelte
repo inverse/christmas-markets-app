@@ -4,7 +4,7 @@
   import type { Locale } from "#shared/types";
   import { messages } from "#lib/i18n/messages";
 
-  let { locale }: { locale: Locale } = $props();
+  let { locale, menuOpen = false, welcomeOpen = false, aboutOpen = false }: { locale: Locale; menuOpen?: boolean; welcomeOpen?: boolean; aboutOpen?: boolean } = $props();
   const dict = $derived(messages(locale));
 
   type BeforeInstallPromptEvent = Event & {
@@ -20,7 +20,7 @@
   let dismissed = $state(true);
 
   const visible = $derived(
-    !isStandalone && !dismissed && deferredPrompt !== null,
+    !isStandalone && !dismissed && deferredPrompt !== null && !menuOpen && !welcomeOpen && !aboutOpen,
   );
 
   onMount(() => {

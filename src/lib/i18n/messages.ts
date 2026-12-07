@@ -1,13 +1,12 @@
 import type { Locale } from "#shared/types";
 
 const english = {
-  title: "Berlin Christmas Markets 2026: Dates, Hours & Map",
+  title: "{year} Berlin Christmas Markets: Dates, Hours & Map",
   description:
     "Find Berlin Christmas markets by date, location, opening hours and admission price. Explore markets across Mitte, Charlottenburg, Prenzlauer Berg, Kreuzberg and more.",
   imageAlt:
-    "Berlin Christmas Markets 2026: a map of over 100 Berlin Christmas markets with dates, opening hours and admission prices.",
+    "{year} Berlin Christmas Markets: a map of over 100 Berlin Christmas markets with dates, opening hours and admission prices.",
   checkSite: "Check site",
-  openingTimesToBeAnnounced: "Opening times to be announced",
   admission: "Admission",
   address: "Address",
   date: "Date",
@@ -108,18 +107,38 @@ const english = {
   installHint: "Quick access from your home screen.",
   install: "Install",
   dismissInstallPrompt: "Dismiss install prompt",
+  // Shared by popup, list and market pages.
+  tagLabels: {
+    kids: "Kids",
+    food: "Food",
+    ice: "Ice & skating",
+    medieval: "Medieval",
+    crafts: "Crafts",
+    lights: "Lights",
+  },
+  noMarketsEmptyStateTour: "Nothing open {date}. Try a tour instead:",
+  showOpenToday: "Show {count} open today",
+  nearbyExperiences: "Nearby experiences",
+  approximate: "Approx.",
+  approximateLocationMessage: "Location is approximate; visit the external site for details.",
+  showOnlyOpenMarkets: "Show only open markets",
+  showAllMarkets: "Show all markets",
+  freeEntry: "Free entry",
+  nearbyMarkets: "Nearby markets",
+  moreMarkets: "More markets",
+  transit: "Public transport",
+  openingTimesToBeAnnounced: "Opening times to be announced",
 };
 
 export type Messages = typeof english;
 
 const german: Messages = {
-  title: "Berliner Weihnachtsmärkte 2026: Termine, Öffnungszeiten & Karte",
+  title: "{year} Berliner Weihnachtsmärkte: Termine, Öffnungszeiten & Karte",
   description:
     "Finden Sie Berliner Weihnachtsmärkte nach Datum, Ort, Öffnungszeiten und Eintrittspreis. Entdecken Sie Märkte in Mitte, Charlottenburg, Prenzlauer Berg, Kreuzberg und mehr.",
   imageAlt:
-    "Berliner Weihnachtsmärkte 2026: Karte mit über 100 Märkten und Angaben zu Terminen, Öffnungszeiten und Eintrittspreisen.",
+    "{year} Berliner Weihnachtsmärkte: Karte mit über 100 Märkten und Angaben zu Terminen, Öffnungszeiten und Eintrittspreisen.",
   checkSite: "Website prüfen",
-  openingTimesToBeAnnounced: "Öffnungszeiten werden noch bekannt gegeben",
   admission: "Eintritt",
   address: "Adresse",
   date: "Datum",
@@ -222,6 +241,27 @@ const german: Messages = {
   installHint: "Schneller Zugriff direkt vom Home-Bildschirm.",
   install: "Installieren",
   dismissInstallPrompt: "Installationshinweis ausblenden",
+  tagLabels: {
+    kids: "Kinder",
+    food: "Essen",
+    ice: "Eis & Eislaufen",
+    medieval: "Mittelalter",
+    crafts: "Kunsthandwerk",
+    lights: "Lichter",
+  },
+  freeEntry: "Eintritt frei",
+  nearbyExperiences: "Erlebnisse in der Nähe",
+  noMarketsEmptyStateTour: "Nichts geöffnet am {date}. Probieren Sie stattdessen eine Tour:",
+  showOpenToday: "{count} heute geöffnet anzeigen",
+  approximate: "Ungef.",
+  approximateLocationMessage: "Der Standort ist ungefähr; bitte besuchen Sie die externe Website für weitere Details.",
+  showOnlyOpenMarkets: "Nur offene Märkte anzeigen",
+  showAllMarkets: "Alle Märkte anzeigen",
+
+  nearbyMarkets: "Märkte in der Nähe",
+  moreMarkets: "Weitere Märkte",
+  transit: "ÖPNV",
+  openingTimesToBeAnnounced: "Öffnungszeiten werden noch bekannt gegeben",
 };
 
 const dictionaries: Record<Locale, Messages> = { en: english, de: german };

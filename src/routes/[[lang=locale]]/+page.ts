@@ -4,5 +4,9 @@ import { localeFromParam } from "#lib/i18n/locale";
 
 export const load: PageLoad = async ({ params }) => {
   const locale = localeFromParam(params.lang);
-  return { locale, markets: await loadMarkets(locale) };
+  const markets = await loadMarkets(locale);
+  const year = markets.length > 0
+    ? new Date(markets[0].dates.type === "range" ? markets[0].dates.start_date : markets[0].dates.dates?.[0] || new Date()).getFullYear().toString()
+    : new Date().getFullYear().toString();
+  return { locale, markets, year };
 };

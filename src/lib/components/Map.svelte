@@ -50,16 +50,24 @@
   let popupMarkets: Map<L.Popup, string>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let markerClusterGroup: any;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let attractionClusterGroup: any;
 
   let openPopupName: string | null = null;
   let pendingPopupClear: ReturnType<typeof setTimeout> | null = null;
   let unsubscribeSelected: (() => void) | null = null;
   let userMarker: L.Marker;
   let userLocationIcon: L.DivIcon;
-  // Stores the id, not the name: the name must follow the current locale.
   let userNearest: { id: string; distanceMeters: number } | null = null;
-  // Popups are built lazily and must read current-locale market text, not the
-  // objects captured when markers were created on first load.
+  let showClosed = $state(false);
+
+  let treeIcons: Record<MarketStatus, L.DivIcon>;
+  let markersReady = $state(false);
+  let mapReady = $state(false);
+  let legendOpen = $state(false);
+  let DevDateSelector: Component | null = $state(null);
+  let tileLayerCleanup: (() => void) | undefined;
+  const attractionMarkers = new SvelteMap<string, L.Marker>();
   const marketsById = $derived(new Map(markets.map((m) => [m.id, m])));
   function nearestForPopup(): NearestMarket | null {
     if (!userNearest) return null;
@@ -68,13 +76,6 @@
       ? { name: market.name, distanceMeters: userNearest.distanceMeters }
       : null;
   }
-  let treeIcons: Record<MarketStatus, L.DivIcon>;
-  let markersReady = $state(false);
-  let mapReady = $state(false);
-  let legendOpen = $state(false);
-  let DevDateSelector: Component | null = $state(null);
-  let tileLayerCleanup: (() => void) | undefined;
-  const attractionMarkers = new SvelteMap<string, L.Marker>();
 
   // Cluster bubbles are interactive divs with no text alternative, so
   // keyboard and screen-reader users meet a focusable "button" with no
@@ -82,16 +83,17 @@
   // relabel must re-run after each animationend and on locale switch, not
   // just once at creation.
   function labelClusters() {
-    if (!mapElement) return;
-    mapElement.querySelectorAll(".marker-cluster").forEach((el) => {
-      const count =
-        el.querySelector(".marker-cluster span")?.textContent?.trim() ?? "";
+    if (!mapElement || !markerClusterGroup) return;
+
+    mapElement.querySelectorAll(".marker-cluster").forEach((clusterEl) => {
+      const countSpan = clusterEl.querySelector("span");
+      const count = countSpan?.textContent?.trim() ?? "0";
+      
       const label = interpolate(dict.clusterLabel, { count });
-      el.setAttribute("aria-label", label);
-      el.setAttribute("title", label);
+      clusterEl.setAttribute("aria-label", label);
+      clusterEl.setAttribute("title", label);
     });
   }
-
   $effect(() => {
     if (!markersReady) return;
     void locale;
@@ -219,11 +221,32 @@
         showCoverageOnHover: false,
         zoomToBoundsOnClick: true,
       });
+      attractionClusterGroup = L.markerClusterGroup({
+        maxClusterRadius: 50,
+        spiderfyOnMaxZoom: true,
+        showCoverageOnHover: false,
+        zoomToBoundsOnClick: true,
+      });
       markerClusterGroup.on("animationend", () => labelClusters());
       markets.forEach((market: Market) => {
-        // Approximate coordinates (geocoder fallback) would pin the wrong spot.
-        if (market.coordinates_approximate) return;
         const status: MarketStatus = statusByMarket.get(market.id) ?? "unknown";
+        
+        if (market.coordinates_approximate) {
+          // Add approximate marker with dashed border
+          const marker = L.marker(
+            [market.coordinates.lat, market.coordinates.lng],
+            { icon: treeIcons.unknown },
+          ).bindPopup(
+            () => `<div class="text-sm text-pine"><strong>${dict.approximate}</strong><p class="mt-1 text-xs">${dict.approximateLocationMessage}</p></div>`,
+            { maxWidth: 340, minWidth: 280, autoPanPaddingTopLeft: L.point(20, 100), autoPanPadding: L.point(20, 60) },
+          );
+          const popup = marker.getPopup();
+          if (popup) popupMarkets.set(popup, market.id);
+          markers.set(market.id, marker);
+          markerClusterGroup.addLayer(marker);
+          return;
+        }
+        
         const marker = L.marker(
           [market.coordinates.lat, market.coordinates.lng],
           { icon: treeIcons[status] },
@@ -233,8 +256,9 @@
               marketsById.get(market.id) ?? market,
               statusByMarket.get(market.id) ?? "unknown",
               locale,
+              attractions as Attraction[],
             ),
-          { maxWidth: 340, minWidth: 280, autoPanPadding: L.point(20, 60) },
+          { maxWidth: 340, minWidth: 280, autoPanPaddingTopLeft: L.point(20, 100), autoPanPadding: L.point(20, 60) },
         );
         const popup = marker.getPopup();
         if (popup) popupMarkets.set(popup, market.id);
@@ -254,11 +278,13 @@
           ).bindPopup(() => buildAttractionPopup(attraction, locale), {
             maxWidth: 340,
             minWidth: 280,
+            autoPanPaddingTopLeft: L.point(20, 100),
             autoPanPadding: L.point(20, 60),
           });
-          markerClusterGroup.addLayer(marker);
+          attractionClusterGroup.addLayer(marker);
           attractionMarkers.set(attraction.id, marker);
         });
+        map.addLayer(attractionClusterGroup);
       }
 
       markersReady = true;
@@ -290,21 +316,26 @@
           const marker = markers.get(name);
           if (marker && map && !marker.isPopupOpen()) {
             markerClusterGroup.zoomToShowLayer(marker, () => {
-              // zoomToShowLayer stops at whatever zoom unclusters this marker;
-              // zooming back out to a fixed level would re-cluster it and
-              // destroy the popup, so 15 is only a floor for sparse areas.
               const zoom = Math.max(map.getZoom(), 15);
-              // No manual centre offset: autopan on open already shifts the
-              // map so the popup fits, and a fixed degree offset overshoots
-              // the marker off-screen at the deep zooms clusters need.
               map.setView(marker.getLatLng(), zoom);
-              marker.openPopup();
+              // Wait for moveend event before opening popup to avoid clipping
+              map.once("moveend", () => {
+                marker.openPopup();
+              });
             });
           }
         } else if (name === null) {
           map.closePopup();
         }
       });
+      
+      // Hide zoom buttons on touch devices
+      if (window.matchMedia("(pointer: coarse)").matches) {
+        const zoomControl = document.querySelector(".leaflet-control-zoom");
+        if (zoomControl) {
+          (zoomControl as HTMLElement).style.display = "none";
+        }
+      }
 
       mapReady = true;
       mapStore.set(map);
@@ -330,18 +361,32 @@
       if (!marker) continue;
       const status: MarketStatus = statusByMarket.get(market.id) ?? "unknown";
       marker.setIcon(treeIcons[status]);
-      // Leaflet only applies alt/title when the marker is created; with a
-      // DivIcon both are strings on that element, so relabel it here to
-      // follow a locale switch without rebuilding every marker.
       const name = marketsById.get(market.id)?.name ?? market.name;
       marker.getElement()?.setAttribute("aria-label", name);
       marker.getElement()?.setAttribute("title", name);
+      
+      // Handle visibility based on showClosed state
+      if (!showClosed && status === "closed") {
+        marker.setOpacity(0);
+        const el = marker.getElement();
+        if (el) el.style.pointerEvents = "none";
+      } else {
+        marker.setOpacity(1);
+        const el = marker.getElement();
+        if (el) el.style.pointerEvents = "auto";
+      }
+      
       const popup = marker.getPopup();
       if (popup?.isOpen()) {
-        popup.setContent(buildPopup(market, status, locale));
+        popup.setContent(buildPopup(market, status, locale, attractions as Attraction[]));
         popup.update();
       }
     }
+    
+    // Update open market count
+    openMarketCount = markets.filter(
+      (market) => statusByMarket.get(market.id) === "open"
+    ).length;
   });
 
   // Marker options carry title/alt, so re-running the icon rebuilds them when
@@ -395,6 +440,7 @@
         className: "user-location-popup",
         minWidth: 200,
         maxWidth: 260,
+        autoPanPaddingTopLeft: L.point(20, 100),
         autoPanPadding: L.point(20, 60),
       });
   }
@@ -436,7 +482,10 @@
                   { padding: [100, 100] },
                 );
               }
-              marketMarker.openPopup();
+              // Wait for moveend before opening popup to avoid clipping
+              map.once("moveend", () => {
+                marketMarker.openPopup();
+              });
             });
           }
         } else {
@@ -478,6 +527,7 @@
       <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
     </svg>
   </button>
+  <!-- Floating open markets filter button at top-center -->
 
   <!-- Bottom-right controls above Leaflet attribution: legend chip, plus
        dev-only date simulator stacked below it. In prod the legend sits at the

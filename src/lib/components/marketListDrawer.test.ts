@@ -209,7 +209,7 @@ describe("MarketList drawer gesture state machine", () => {
       expect(drawer.isDragging).toBe(false);
     });
 
-    it("ignores touches inside .drag-guard (the horizontal filter row)", () => {
+    it("ignores touches inside .drag-guard (horizontal scrollers)", () => {
       drawer.touchStart(100, 200, { dragGuard: true });
       expect(drawer.isDragging).toBe(false);
     });

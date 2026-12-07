@@ -45,20 +45,17 @@ export const GET: RequestHandler = async ({ request }) => {
       "  </url>",
     ].join("\n"),
   );
-
-  // One <url> per market deep link per locale so each market name can rank on
-  // its own; hreflang pairs it with the other locale's fragment URL.
+  // Market detail pages with language variants.
   const marketEntries = en.flatMap((market) => {
     const last = lastmod(market.dates);
-    const suffix = `#market=${encodeURIComponent(market.id)}`;
     return (["", "de"] as const).map((path) =>
       [
         "  <url>",
-        `    <loc>${origin}/${path}${suffix}</loc>`,
+        `    <loc>${origin}${path ? `/${path}` : ""}/market/${encodeURIComponent(market.id)}</loc>`,
         ...(last ? [`    <lastmod>${last}</lastmod>`] : []),
         "    <changefreq>weekly</changefreq>",
-        "    <priority>0.8</priority>",
-        ...alternates(origin, suffix),
+        "    <priority>0.9</priority>",
+        ...alternates(origin, `/market/${encodeURIComponent(market.id)}`),
         "  </url>",
       ].join("\n"),
     );

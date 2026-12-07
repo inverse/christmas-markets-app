@@ -54,6 +54,7 @@
 
   // Default view is markets open today; a planned day also lands on open.
   let activeFilter = $state<Filter>("open");
+  let dateInput: HTMLInputElement;
 
   const sortedMarkets = $derived.by(() => {
     const list = [...markets];
@@ -71,7 +72,8 @@
     sortedMarkets.filter((market) => {
       const query = searchQuery.trim().toLowerCase();
       if (query) {
-        const haystack = `${market.name} ${market.address}`.toLowerCase();
+        const haystack =
+          `${market.name} ${market.address} ${market.description || ""} ${(market.tags || []).join(", ")} ${market.district || ""}`.toLowerCase();
         if (!haystack.includes(query)) return false;
       }
       if (activeFilter === "all") return true;
@@ -180,8 +182,8 @@
 
   // Drag-to-close: the drawer follows the finger horizontally; past a
   // threshold (or a fast leftward flick) it glides out, otherwise it springs
-  // back. Vertical drags are left to native scrolling and the filter row is
-  // exempt so it can still be scrolled horizontally.
+  // back. Vertical drags are left to native scrolling and horizontal
+  // scrollers (.drag-guard) are exempt so they can still be scrolled.
   let panelEl = $state<HTMLElement | undefined>();
   let isDragging = $state(false);
   let offsetPct = $state(0);
@@ -334,20 +336,60 @@
         <div>
           <h2
             id="menu-title"
-            class="font-sans text-xl font-bold leading-tight text-white"
+            class="font-sans text-xl font-bold leading-tight text-white whitespace-nowrap"
           >
             {dict.menuTitle}
           </h2>
-          <p class="mt-0.5 text-xs text-gold">
+          <p class="mt-0.5 text-xs text-gold whitespace-nowrap">
             {interpolate(dict.menuSubtitle, { count: String(markets.length) })}
           </p>
         </div>
       </div>
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center gap-2">
+        <button
+          onclick={() => close(onShowWelcome)}
+          aria-label={dict.welcome}
+          title={dict.welcome}
+          class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:text-gold transition"
+        >
+          <i class="fa-solid fa-snowflake text-sm" aria-hidden="true"></i>
+        </button>
+        <button
+          onclick={() => close(onShowAbout)}
+          aria-label={dict.about}
+          title={dict.about}
+          class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:text-gold transition"
+        >
+          <i class="fa-solid fa-circle-info text-sm" aria-hidden="true"></i>
+        </button>
+        <a
+          href={resolve("/[[lang=locale]]", {
+            lang: locale === "de" ? undefined : "de",
+          })}
+          onclick={preserveLocaleState}
+          lang={locale === "de" ? "en" : "de"}
+          hreflang={locale === "de" ? "en" : "de"}
+          title={locale === "de" ? "Switch to English" : "Auf Deutsch wechseln"}
+          class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:text-gold transition text-xs font-bold"
+        >
+          {locale === "de" ? "EN" : "DE"}
+        </a>
+        <button
+          onclick={toggleTheme}
+          aria-pressed={$isDark}
+          aria-label={dict.toggleDarkMode}
+          title={dict.toggleDarkMode}
+          class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:text-gold transition"
+        >
+          <i
+            class="fa-solid {$isDark ? 'fa-sun' : 'fa-moon'} text-sm"
+            aria-hidden="true"
+          ></i>
+        </button>
         <button
           onclick={() => close()}
           aria-label={dict.closeMenu}
-          class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+          class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:text-gold transition"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -367,76 +409,15 @@
   </header>
 
   <div class="space-y-4 p-4">
-    <div class="flex gap-2">
-      <button
-        onclick={() => close(onShowWelcome)}
-        class="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-pine/30 bg-surface px-2 py-2.5 text-xs font-semibold text-ink-brand shadow-xs transition hover:bg-pine hover:text-white"
-      >
-        <i class="fa-solid fa-snowflake" aria-hidden="true"></i>
-        <span>{dict.welcome}</span>
-      </button>
-      <button
-        onclick={() => close(onShowAbout)}
-        class="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-pine/30 bg-surface px-2 py-2.5 text-xs font-semibold text-ink-brand shadow-xs transition hover:bg-pine hover:text-white"
-      >
-        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-        <span>{dict.about}</span>
-      </button>
-      <a
-        href={resolve("/[[lang=locale]]", {
-          lang: locale === "de" ? undefined : "de",
-        })}
-        onclick={preserveLocaleState}
-        lang={locale === "de" ? "en" : "de"}
-        hreflang={locale === "de" ? "en" : "de"}
-        aria-label={locale === "de"
-          ? "Switch to English"
-          : "Auf Deutsch wechseln"}
-        class="flex w-10 flex-shrink-0 items-center justify-center rounded-lg border border-pine/30 bg-surface px-2 py-2.5 text-xs font-semibold text-ink-brand shadow-xs transition hover:bg-pine hover:text-white"
-      >
-        {locale === "de" ? "EN" : "DE"}
-      </a>
-      <button
-        onclick={toggleTheme}
-        aria-pressed={$isDark}
-        aria-label={dict.toggleDarkMode}
-        title={dict.toggleDarkMode}
-        class="flex w-10 flex-shrink-0 items-center justify-center rounded-lg border border-pine/30 bg-surface text-ink-brand shadow-xs transition hover:bg-pine hover:text-white"
-      >
-        <i class="fa-solid {$isDark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"
-        ></i>
-      </button>
-    </div>
-    <div class="mb-2 flex items-end justify-between px-1">
-      <h3 class="font-sans text-lg font-bold tracking-tight text-ink-brand">
-        <label for="visit-date">{dict.planAVisit}</label>
-      </h3>
-    </div>
-    <div class="rounded-xl border border-pine/20 bg-pine/5 p-3">
-      <p class="mb-2 text-xs text-stone-600">{dict.planAVisitHint}</p>
-      <div class="flex items-center gap-2">
-        <input
-          id="visit-date"
-          type="date"
-          value={planDate ?? ""}
-          min={season?.start}
-          max={season?.end}
-          onchange={(event) => setDate(event.currentTarget.value || null)}
-          class="min-w-0 flex-1 rounded-lg border border-pine/30 bg-surface px-3 py-2.5 text-sm font-semibold shadow-xs transition focus:border-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 [&::-webkit-calendar-picker-indicator]:cursor-pointer {planDate
-            ? 'text-ink-brand'
-            : 'text-stone-400'}"
-        />
-        {#if planDate}
-          <button
-            onclick={() => setDate(null)}
-            class="whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold text-pine underline"
-          >
-            {dict.clearDate}
-          </button>
-        {/if}
-      </div>
-    </div>
-    <AttractionStrip {locale} />
+    <input
+      bind:this={dateInput}
+      type="date"
+      value={planDate ?? ""}
+      min={season?.start}
+      max={season?.end}
+      onchange={(event) => setDate(event.currentTarget.value || null)}
+      class="hidden"
+    />
 
     <section>
       <div class="mb-2 flex items-end justify-between px-1">
@@ -494,24 +475,40 @@
       >
         {dict.suggestMarket}
       </a>
-      <div
-        class="drag-guard mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1 scrollbar-thin"
-      >
+      <div class="mb-3 grid grid-cols-2 gap-1.5 px-1">
         {#each filterOptions as filter (filter.id)}
           <button
             onclick={() => (activeFilter = filter.id)}
             aria-pressed={activeFilter === filter.id}
-            class="whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition {activeFilter ===
+            class="flex min-w-0 items-center justify-center gap-1 rounded-full border px-3 py-2 text-xs font-semibold transition {activeFilter ===
             filter.id
               ? 'border-pine bg-pine text-white'
               : 'border-stone-200 bg-surface text-stone-700 hover:border-gold hover:text-ink-brand'}"
           >
-            {filter.label} <span class="opacity-70">{getCount(filter.id)}</span>
+            <span class="truncate">{filter.label}</span>
+            <span class="opacity-70">{getCount(filter.id)}</span>
           </button>
         {/each}
+        {#if planDate}
+          <button
+            onclick={() => setDate(null)}
+            title={dict.clearDate}
+            class="flex min-w-0 items-center justify-center gap-1 rounded-full border border-pine bg-pine px-3 py-2 text-xs font-semibold text-white transition hover:bg-pine-dark"
+          >
+            <span class="truncate">📅 {planLabel}</span>
+            <span class="text-white/70" aria-hidden="true">&times;</span>
+          </button>
+        {:else}
+          <button
+            onclick={() => dateInput.showPicker()}
+            class="flex min-w-0 items-center justify-center gap-1 rounded-full border border-stone-200 bg-surface px-3 py-2 text-xs font-semibold text-stone-700 transition hover:border-gold hover:text-ink-brand"
+          >
+            📅 {dict.date}
+          </button>
+        {/if}
       </div>
       <ul class="space-y-2">
-        {#each filteredMarkets as market (market.id)}
+        {#each filteredMarkets as market, i (market.id)}
           {@const status = statusByMarket.get(market.id) ?? "unknown"}
           {@const meta = statusInfo(status)}
           {@const isClosed = status === "closed"}
@@ -575,6 +572,11 @@
               </span>
             </button>
           </li>
+          {#if i === 3 && __ENABLE_GYG_ATTRACTIONS__}
+            <li>
+              <AttractionStrip {locale} />
+            </li>
+          {/if}
         {:else}
           <li
             class="rounded-xl border border-dashed border-stone-300 p-5 text-center text-sm text-stone-500"
@@ -597,6 +599,16 @@
               {dict.noMarketsMatch}
             {/if}
           </li>
+          {#if __ENABLE_GYG_ATTRACTIONS__}
+            <li class="mt-4">
+              <p class="mb-3 text-center text-sm font-semibold text-stone-700">
+                {interpolate(dict.noMarketsEmptyStateTour, {
+                  date: planLabel ?? dict.filterOpenToday,
+                })}
+              </p>
+              <AttractionStrip {locale} />
+            </li>
+          {/if}
         {/each}
       </ul>
     </section>

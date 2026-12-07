@@ -31,7 +31,7 @@ export function buildAttractionPopup(
 				<div class="h-1 w-full bg-gradient-to-r from-pine via-gold to-berry"></div>
 				<div class="space-y-3 p-4">
 					<div class="text-[13px] italic leading-relaxed text-stone-700">${description}</div>
-					<a href="${url}" target="_blank" rel="noopener nofollow sponsored" class="block text-center text-sm font-bold py-2.5 rounded-lg bg-gold !text-pine-dark shadow-lg transition hover:bg-gold-light"><i class="fa-solid fa-ticket mr-1.5" aria-hidden="true"></i>${dict.bookActivities}</a>
+					<a href="${url}" target="_blank" rel="noopener nofollow sponsored" class="block text-center text-sm font-bold py-2.5 rounded-lg bg-gold !text-pine-dark shadow-lg transition hover:bg-gold-light"><i class="fa-solid fa-ticket mr-1.5" aria-hidden="true"></i>See tickets &amp; times</a>
 				</div>
 			</div>`;
 }

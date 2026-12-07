@@ -170,6 +170,8 @@
   <!-- eslint-disable-next-line svelte/no-at-html-tags -->
   {@html `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</` +
     `script>`}
+  <title>{interpolate(messages(data.locale).title, { year: data.year })}</title>
+  <meta name="description" content={interpolate(messages(data.locale).description, { year: data.year })} />
 </svelte:head>
 
 <!-- Back/forward lands on an entry whose ?date may differ from memory; adopt it. -->

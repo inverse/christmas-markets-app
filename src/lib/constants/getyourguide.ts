@@ -7,7 +7,13 @@ export const GYG_PARTNER_ID = "QZJ0CS7";
 export const GYG_UTM_MEDIUM = "online_publisher";
 
 /** Where an affiliate link is shown; sent as utm_campaign to compare placements. */
-export type GygPlacement = "drawer-strip" | "map-pin";
+export type GygPlacement =
+  | "drawer-strip"
+  | "map-pin"
+  | "market-popup"
+  | "empty-state"
+  | "welcome"
+  | "market-page";
 
 /** Appends affiliate tracking params to a base GetYourGuide URL. */
 export function gygAffiliateUrl(
